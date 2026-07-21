@@ -1,0 +1,45 @@
+[package]
+name = "station-resolver-jp"
+# crates.io 検索・SEO 向けに英語で記述(日本語の概要は README 参照)
+description = "Japanese station-access text parser: extracts walk/bus/car/train minutes from job-posting access fields and resolves station names against a caller-supplied master"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/uiuifree/rust-station-resolver-jp"
+documentation = "https://docs.rs/station-resolver-jp"
+keywords = ["station", "japanese", "access", "parser", "commute"]
+categories = ["text-processing", "parser-implementations", "internationalization"]
+exclude = [".github/", ".idea/"]
+
+[package.metadata.docs.rs]
+# docs.rs では型名からソース定義へ直接リンクさせる(監査用途で解析規則を追いやすくする)
+rustdoc-args = ["--generate-link-to-definition"]
+
+[dependencies]
+# 依存最小主義: 構造体の JSONL 連携に serde のみ。
+# 正規化・抽出は手書き実装(regex 不使用)— panic 経路ゼロと速度を両立するため
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+# serde 往復テスト専用
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+dead_code = "deny"
+unused = { level = "deny", priority = -1 }
+
+[lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+# モジュール名を含む型名は可読性優先で許容
+module_name_repetitions = "allow"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
+bare_urls = "deny"
