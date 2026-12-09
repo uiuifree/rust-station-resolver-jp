@@ -75,9 +75,9 @@ fn 同名駅は供給順にすべて返す() {
 #[test]
 fn マスタに無い駅名は解決しない() {
     let master = master();
-    assert!(master.resolve("原宿").is_empty());
-    assert!(master.resolve("").is_empty());
-    assert!(master.resolve("駅").is_empty());
+    assert_eq!(master.resolve("原宿"), []);
+    assert_eq!(master.resolve(""), []);
+    assert_eq!(master.resolve("駅"), []);
 }
 
 #[test]
@@ -133,10 +133,9 @@ fn 上限を超える長さの駅名はテキスト照合しない() {
     // resolve に長さ上限はない
     assert_eq!(master.resolve(&long_name).len(), 1);
     // テキスト照合は 20 文字上限で打ち切る(fail-closed)
-    assert!(
-        master
-            .find_names(&format!("{long_name}駅まで徒歩5分"))
-            .is_empty()
+    assert_eq!(
+        master.find_names(&format!("{long_name}駅まで徒歩5分")),
+        Vec::<String>::new()
     );
 }
 
